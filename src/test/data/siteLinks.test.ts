@@ -11,6 +11,9 @@ const EXPECTED_SLUGS = [
   "agrandissements",
   "suites-de-carres",
   "tangrams-julie-tom",
+  "pavages-aire-et-fractions",
+  "geoplan-physique-et-numerique-a-partir-de-5-ans",
+  "puzzle-sam-loyd",
 ];
 
 describe("site Fiche -> Module link", () => {

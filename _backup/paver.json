@@ -1,0 +1,26 @@
+{
+  "id": 3618,
+  "type": "page",
+  "title": "Paver",
+  "slug": "paver",
+  "date": "2022-03-16T02:16:45",
+  "modified": "2022-03-16T09:51:55",
+  "sourceUrl": "https://agmobile.crem.be/paver/",
+  "sourcePath": "paver",
+  "routePath": "paver",
+  "localUrl": "/paver/",
+  "parent": 0,
+  "excerpt": "Modules",
+  "contentHtml": "\n<p class=\"wp-block-paragraph\"></p>\n\n\n\n<p class=\"has-text-align-center has-white-color has-text-color has-background wp-block-paragraph\" style=\"background-color:#102c46\">Modules</p>\n\n\n<ul class=\"wp-block-latest-posts__list is-grid columns-3 wp-block-latest-posts\"><li><a class=\"wp-block-latest-posts__post-title\" href=\"/2021/07/27/paver-des-figures-10-12ans/\">Paver des figures (10-12 ans)</a><div class=\"wp-block-latest-posts__post-excerpt\">La sÃ©quence installe les notions de fractions Ã©quivalentes, de composition de plusieurs fractionnements Ã  l&rsquo;aide d&rsquo;exercices de comparaison d&rsquo;aire.</div></li>\n<li><a class=\"wp-block-latest-posts__post-title\" href=\"/2020/09/25/paver-des-figures/\">Paver des figures (8-10 ans)</a><div class=\"wp-block-latest-posts__post-excerpt\">Cette sÃ©quence vise Ã  renforcer la notion de fraction Ã  l&rsquo;aide d&rsquo;exercices de comparaison d&rsquo;aire de figures planes.</div></li>\n</ul>\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+  "featuredImage": null,
+  "terms": {
+    "categories": [],
+    "tags": [],
+    "niveau": [],
+    "actions": [],
+    "themes": [],
+    "grandeurs": [],
+    "solides_et_figures": [],
+    "competences_transversales": []
+  }
+}
