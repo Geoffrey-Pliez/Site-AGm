@@ -232,6 +232,61 @@ export const modules: SiteItem[] = [
     actions: ["Assembler", "Fractionner", "Superposer"],
     levels: ["P3-P4", "P5-P6"],
   },
+  {
+    title: "Pavages, aire et fractions",
+    slug: "pavages-aire-et-fractions",
+    type: "Séquence",
+    date: "2022-08-18",
+    excerpt:
+      "La séquence introduit ou réactive la notion d'aire et l'applique sur les rapports d'aires pour introduire des critères fractionnaires.",
+    objective:
+      "Découvrir le logiciel et réinvestir la notion d'aire dans des situations de pavage et de comparaison.",
+    summary:
+      "Le premier module permet de découvrir le logiciel, puis les activités prolongent le travail sur les aires et les fractions.",
+    image: `${assetBase}/2021/07/boy-2841686_1920-2-1024x1024.jpg`,
+    sourceUrl: "https://agmobile.crem.be/2022/08/18/pavages-aire-et-fractions/",
+    documents: [],
+    themes: ["Aire"],
+    actions: ["Paver", "Fractionner"],
+    levels: ["P3-P4", "P5-P6"],
+  },
+  {
+    title: "Géoplan physique et numérique à partir de 5 ans",
+    slug: "geoplan-physique-et-numerique-a-partir-de-5-ans",
+    type: "Module",
+    date: "2025-12-09",
+    excerpt:
+      "Familiariser les élèves avec les figures géométriques et aborder en acte des notions de géométrie.",
+    objective:
+      "Les élèves explorent les figures géométriques avec la planche Géoplan et le logiciel.",
+    summary:
+      "La séquence permet de familiariser les élèves avec les figures géométriques et d'aborder en acte des notions de géométrie.",
+    image: `${assetBase}/2021/07/boy-2841686_1920-2-1024x1024.jpg`,
+    sourceUrl:
+      "https://agmobile.crem.be/2025/12/09/geoplan-physique-et-numerique-a-partir-de-5-ans/",
+    documents: [],
+    themes: ["Figures géométriques", "Initiation", "Repérage spatial", "Reproduction de figures planes"],
+    actions: ["Construire"],
+    levels: ["M3", "P1"],
+  },
+  {
+    title: "Puzzle Sam Loyd",
+    slug: "puzzle-sam-loyd",
+    type: "Séquence",
+    date: "2021-06-17",
+    excerpt:
+      "Les élèves exercent la mobilité de leur regard sur des figures géométriques, ce qui permettra de résoudre un exercice de comparaison d'aire.",
+    objective:
+      "Mobiliser le regard sur des figures géométriques pour résoudre une comparaison d'aires.",
+    summary:
+      "La séquence propose un puzzle pour faire évoluer le regard des élèves sur les figures géométriques.",
+    image: `${assetBase}/2021/07/boy-2841686_1920-2-1024x1024.jpg`,
+    sourceUrl: "https://agmobile.crem.be/2021/06/17/puzzle-sam-loyd/",
+    documents: [],
+    themes: ["Aire"],
+    actions: ["Fractionner", "Assembler"],
+    levels: ["P5-P6", "S1 à S3"],
+  },
 ];
 
 export const sequences = modules.filter((item) => item.type === "Séquence");
