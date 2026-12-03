@@ -1,14 +1,12 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AppCta from "../../components/AppCta.astro";
-import wpData from "../../data/wp-content.json";
-import { getKind } from "../../lib/contentMap";
+import { getListedSequences } from "../../lib/contentMap";
 
 export const prerender = true;
 
 export function getStaticPaths() {
-  return wpData.content
-    .filter((item) => getKind(item) === "sequence")
+  return getListedSequences()
     .map((item) => ({ params: { slug: item.slug }, props: { item } }));
 }
 

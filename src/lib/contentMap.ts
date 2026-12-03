@@ -19,8 +19,9 @@ export interface ContentItem {
   sourceUrl: string;
   routePath: string;
   localUrl: string;
+  excerpt: string;
   contentHtml: string;
-  featuredImage: { url: string } | null;
+  featuredImage: { url: string; alt?: string } | null;
   terms: ContentTerms;
 }
 
@@ -45,6 +46,25 @@ export function getKind(item?: ContentItem | null): ContentKind {
 
 export function getBySlug(slug: string): ContentItem | undefined {
   return bySlug.get(slug);
+}
+
+export const ARCHIVED_SEQUENCE_SLUGS: string[] = [
+  "introduire-les-nombres-decimaux",
+];
+
+export const PROMOTED_SEQUENCE_SLUGS: string[] = [
+  "geoplan-physique-et-numerique-a-partir-de-5-ans",
+];
+
+export function isListedSequence(item?: ContentItem | null): boolean {
+  if (!item) return false;
+  if (ARCHIVED_SEQUENCE_SLUGS.includes(item.slug)) return false;
+  if (PROMOTED_SEQUENCE_SLUGS.includes(item.slug)) return true;
+  return getKind(item) === "sequence";
+}
+
+export function getListedSequences(): ContentItem[] {
+  return content.filter(isListedSequence);
 }
 
 const FICHE_TO_MODULE: Record<string, string> = {
