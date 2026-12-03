@@ -67,6 +67,33 @@ export function getListedSequences(): ContentItem[] {
   return content.filter(isListedSequence);
 }
 
+export function getCanonicalLocalUrl(itemOrSlug: ContentItem | string): string | undefined {
+  const item =
+    typeof itemOrSlug === "string" ? bySlug.get(itemOrSlug) : itemOrSlug;
+  if (!item) return undefined;
+  if (isListedSequence(item)) return `/sequences/${item.slug}/`;
+  return item.localUrl;
+}
+
+function stripSlashes(value: string): string {
+  return value.replace(/^\/+|\/+$/g, "");
+}
+
+export function getSequenceRedirectForRoutePath(routePath: string): string | null {
+  const normalized = stripSlashes(routePath.trim());
+  if (!normalized) return null;
+  if (normalized.startsWith("sequences/")) return null;
+  const match = getListedSequences().find(
+    (item) => item.routePath === normalized || stripSlashes(item.localUrl) === normalized,
+  );
+  if (!match) return null;
+  return `/sequences/${match.slug}/`;
+}
+
+export function getCatchAllItems(): ContentItem[] {
+  return content.filter((item) => !isListedSequence(item));
+}
+
 const FICHE_TO_MODULE: Record<string, string> = {
   "paver-une-figure-1": "paver-des-figures",
   "paver-une-figure-3": "paver-des-figures",

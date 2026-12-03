@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
-import { getBySlug, getListedSequences, isListedSequence } from "../lib/contentMap";
+import {
+  getBySlug,
+  getCanonicalLocalUrl,
+  getListedSequences,
+  getSequenceRedirectForRoutePath,
+  isListedSequence,
+} from "../lib/contentMap";
 
 describe("sequences listing", () => {
   it("archives hors-PDF", () => {
@@ -17,5 +23,14 @@ describe("sequences listing", () => {
   });
   it("keeps restorable backup", () => {
     expect(existsSync("src/data/_backup/introduire-les-nombres-decimaux.json")).toBe(true);
+  });
+  it("resolves agrandissements to its canonical sequence URL", () => {
+    expect(getCanonicalLocalUrl("agrandissements")).toBe("/sequences/agrandissements/");
+  });
+  it("redirects the legacy dated path to the canonical sequence URL", () => {
+    expect(getSequenceRedirectForRoutePath("2023/07/05/agrandissements")).toBe(
+      "/sequences/agrandissements/",
+    );
+    expect(getSequenceRedirectForRoutePath("sequences/agrandissements")).toBeNull();
   });
 });

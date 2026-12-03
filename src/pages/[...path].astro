@@ -2,12 +2,12 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import AppCta from "../components/AppCta.astro";
 import wpData from "../data/wp-content.json";
-import { getFichesForModule, getKind } from "../lib/contentMap";
+import { getCatchAllItems, getFichesForModule, getKind } from "../lib/contentMap";
 
 export const prerender = true;
 
 export function getStaticPaths() {
-  return wpData.content.map((item) => ({
+  return getCatchAllItems().map((item) => ({
     params: { path: item.routePath },
     props: { item },
   }));
