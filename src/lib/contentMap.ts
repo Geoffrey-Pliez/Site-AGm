@@ -75,21 +75,6 @@ export function getCanonicalLocalUrl(itemOrSlug: ContentItem | string): string |
   return item.localUrl;
 }
 
-function stripSlashes(value: string): string {
-  return value.replace(/^\/+|\/+$/g, "");
-}
-
-export function getSequenceRedirectForRoutePath(routePath: string): string | null {
-  const normalized = stripSlashes(routePath.trim());
-  if (!normalized) return null;
-  if (normalized.startsWith("sequences/")) return null;
-  const match = getListedSequences().find(
-    (item) => item.routePath === normalized || stripSlashes(item.localUrl) === normalized,
-  );
-  if (!match) return null;
-  return `/sequences/${match.slug}/`;
-}
-
 export function getCatchAllItems(): ContentItem[] {
   return content.filter((item) => !isListedSequence(item));
 }
