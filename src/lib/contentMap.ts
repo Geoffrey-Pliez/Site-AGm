@@ -21,7 +21,7 @@ export interface ContentItem {
   localUrl: string;
   excerpt: string;
   contentHtml: string;
-  featuredImage: { url: string; alt?: string } | null;
+  featuredImage: { url: string; alt?: string; caption?: string } | null;
   terms: ContentTerms;
 }
 
