@@ -2,17 +2,42 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AppCta from "../../components/AppCta.astro";
 import { modules } from "../../data/site";
+import { WP_MODULE_PAGE_SLUGS, getBySlug } from "../../lib/contentMap";
 
 export const prerender = true;
 
 export function getStaticPaths() {
-  return modules.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+  const curated = modules.map((item) => ({ params: { slug: item.slug }, props: { item, isWp: false } }));
+  const wp = WP_MODULE_PAGE_SLUGS.filter((slug) => !modules.some((m) => m.slug === slug)).map((slug) => ({
+    params: { slug },
+    props: { item: getBySlug(slug), isWp: true },
+  }));
+  return [...curated, ...wp];
 }
 
-const { item } = Astro.props;
+const { item, isWp } = Astro.props as { item: any; isWp: boolean };
 ---
 
-<BaseLayout title={`${item.title} - AGmobile`}>
+<BaseLayout title={`${item?.title} - AGmobile`}>
+  {isWp ? (
+  <article class="wp-page">
+    <header class="wp-header">
+      <p class="eyebrow">Module</p>
+      <h1>{item.title}</h1>
+      {item.excerpt && <p>{item.excerpt}</p>}
+    </header>
+    {item.featuredImage && (
+      <figure class="wp-featured">
+        <img src={item.featuredImage.url} alt={item.featuredImage.alt || ""} />
+      </figure>
+    )}
+    <div class="wp-content" set:html={item.contentHtml} />
+    <footer class="wp-source">
+      <a class="button secondary" href={item.sourceUrl} target="_blank" rel="noreferrer">Voir la page WordPress source</a>
+      <a class="button primary" href="/modules/">Retour aux modules</a>
+    </footer>
+  </article>
+  ) : (
   <article class="detail">
     <header class="detail-header">
       <div>
@@ -56,4 +81,5 @@ const { item } = Astro.props;
       </section>
     )}
   </article>
+  )}
 </BaseLayout>
