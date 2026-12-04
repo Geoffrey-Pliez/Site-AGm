@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
-import { getBySlug, getListedSequences, isListedSequence } from "../lib/contentMap";
+import {
+  getBySlug,
+  getCanonicalLocalUrl,
+  getCatchAllItems,
+  getListedSequences,
+  isListedSequence,
+} from "../lib/contentMap";
 
 describe("sequences listing", () => {
   it("archives hors-PDF", () => {
@@ -17,5 +23,9 @@ describe("sequences listing", () => {
   });
   it("keeps restorable backup", () => {
     expect(existsSync("src/data/_backup/introduire-les-nombres-decimaux.json")).toBe(true);
+  });
+  it("excludes listed sequences from catch-all items", () => {
+    expect(getCanonicalLocalUrl("agrandissements")).toBe("/sequences/agrandissements/");
+    expect(getCatchAllItems().some((i) => i.slug === "agrandissements")).toBe(false);
   });
 });

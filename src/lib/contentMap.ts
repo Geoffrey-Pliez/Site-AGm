@@ -21,7 +21,7 @@ export interface ContentItem {
   localUrl: string;
   excerpt: string;
   contentHtml: string;
-  featuredImage: { url: string; alt?: string } | null;
+  featuredImage: { url: string; alt?: string; caption?: string } | null;
   terms: ContentTerms;
 }
 
@@ -65,6 +65,18 @@ export function isListedSequence(item?: ContentItem | null): boolean {
 
 export function getListedSequences(): ContentItem[] {
   return content.filter(isListedSequence);
+}
+
+export function getCanonicalLocalUrl(itemOrSlug: ContentItem | string): string | undefined {
+  const item =
+    typeof itemOrSlug === "string" ? bySlug.get(itemOrSlug) : itemOrSlug;
+  if (!item) return undefined;
+  if (isListedSequence(item)) return `/sequences/${item.slug}/`;
+  return item.localUrl;
+}
+
+export function getCatchAllItems(): ContentItem[] {
+  return content.filter((item) => !isListedSequence(item));
 }
 
 const FICHE_TO_MODULE: Record<string, string> = {

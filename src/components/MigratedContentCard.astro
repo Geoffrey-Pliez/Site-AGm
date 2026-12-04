@@ -1,5 +1,9 @@
 ---
+import { getCanonicalLocalUrl } from "../lib/contentMap";
+
 const { item } = Astro.props;
+
+const href = getCanonicalLocalUrl(item) ?? item.localUrl;
 
 const themes: string[] = item.terms?.themes ?? [];
 const actions: string[] = item.terms?.actions ?? [];
@@ -18,12 +22,12 @@ const image = item.featuredImage?.url;
   data-levels={levels.join("|")}
   data-categories={categories.join("|")}
 >
-  <a class="thumb migrated-thumb" href={item.localUrl} aria-label={`Voir ${item.title}`}>
+  <a class="thumb migrated-thumb" href={href} aria-label={`Voir ${item.title}`}>
     {image ? <img src={image} alt={item.featuredImage.alt || ""} loading="lazy" /> : <span>{item.type === "post" ? "Article" : "Page"}</span>}
   </a>
   <div class="module-body">
     <p class="eyebrow">{item.type === "post" ? "Article WordPress" : "Page WordPress"}</p>
-    <h2><a href={item.localUrl}>{item.title}</a></h2>
+    <h2><a href={href}>{item.title}</a></h2>
     {item.excerpt && <p>{item.excerpt}</p>}
     <div class="tags">
       {levels.slice(0, 2).map((level) => <span>{level}</span>)}
