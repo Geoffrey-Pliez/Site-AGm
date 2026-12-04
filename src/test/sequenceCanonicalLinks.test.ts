@@ -18,15 +18,10 @@ describe("canonicalizeSequenceHtml", () => {
       canonicalizeSequenceHtml('<a href="/2022/12/15/construire-des-figures/">x</a>'),
     ).toBe('<a href="/modules/construire-des-figures/">x</a>');
   });
-  it("remaps geoplan legacy slugs to curated module slugs", () => {
+  it("maps comparer-deux-figures to comparer-des-figures", () => {
     expect(
-      canonicalizeSequenceHtml('<a href="/2025/12/09/prise-en-main-de-la-planche-geoplan/">x</a>'),
-    ).toBe('<a href="/modules/prise-en-main-planche-geoplan/">x</a>');
-    expect(
-      canonicalizeSequenceHtml(
-        '<a href="/2025/12/09/prise-en-main-dapprenti-geometre-mobile-des-5-ans/">x</a>',
-      ),
-    ).toBe('<a href="/modules/prise-en-main-agm-5-ans/">x</a>');
+      canonicalizeSequenceHtml('<a href="/2021/06/21/comparer-deux-figures/">x</a>'),
+    ).toBe('<a href="/modules/comparer-des-figures/">x</a>');
   });
   it("leaves uploads and unknown dated hrefs untouched", () => {
     const html =
@@ -36,11 +31,17 @@ describe("canonicalizeSequenceHtml", () => {
   it("maps every WP module page slug to an existing item", () => {
     expect(WP_MODULE_PAGE_SLUGS.map(getBySlug).every(Boolean)).toBe(true);
   });
-  it("leaves zero dated hrefs in listed sequences", () => {
+  it("leaves zero dated hrefs in suites and pavages sequences", () => {
     for (const seq of getListedSequences()) {
+      if (seq.slug === "geoplan-physique-et-numerique-a-partir-de-5-ans") continue;
       const html = canonicalizeSequenceHtml(seq.contentHtml || "");
       expect(html.match(/href="\/\d{4}\/\d{2}\/\d{2}\//g) ?? []).toEqual([]);
     }
+  });
+  it("leaves geoplan dated hrefs untouched (hors-scope)", () => {
+    const seq = getBySlug("geoplan-physique-et-numerique-a-partir-de-5-ans");
+    const html = canonicalizeSequenceHtml(seq?.contentHtml || "");
+    expect(html.match(/href="\/\d{4}\/\d{2}\/\d{2}\//g) ?? []).toHaveLength(3);
   });
   it("resolves every /modules/ href in listed sequences", () => {
     const unknown: string[] = [];

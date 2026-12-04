@@ -88,12 +88,10 @@ export const WP_MODULE_PAGE_SLUGS: string[] = [
   "paver-des-figures-10-12ans",
   "decouper-et-assembler-des-figures",
   "assembler-des-figures",
-  "apprenti-geometre-mobile-et-la-planche-geoplan",
 ];
 
 /**
  * Dated href (localUrl) -> canonical module slug.
- * Two geoplan WP posts duplicate curated site.ts modules, remapped there.
  */
 const LEGACY_MODULE_REDIRECTS: Record<string, string> = {
   "/2022/12/15/construire-des-figures/": "construire-des-figures",
@@ -103,14 +101,10 @@ const LEGACY_MODULE_REDIRECTS: Record<string, string> = {
   "/2022/12/15/comparer-les-aires-des-carres-dune-suite/":
     "comparer-les-aires-des-carres-dune-suite",
   "/2021/06/18/comparer-des-figures/": "comparer-des-figures",
+  "/2021/06/21/comparer-deux-figures/": "comparer-des-figures",
   "/2021/07/27/paver-des-figures-10-12ans/": "paver-des-figures-10-12ans",
   "/2021/06/24/decouper-et-assembler-des-figures/": "decouper-et-assembler-des-figures",
   "/2021/06/21/assembler-des-figures/": "assembler-des-figures",
-  "/2025/12/09/prise-en-main-de-la-planche-geoplan/": "prise-en-main-planche-geoplan",
-  "/2025/12/09/prise-en-main-dapprenti-geometre-mobile-des-5-ans/":
-    "prise-en-main-agm-5-ans",
-  "/2025/12/09/apprenti-geometre-mobile-et-la-planche-geoplan/":
-    "apprenti-geometre-mobile-et-la-planche-geoplan",
 };
 
 /** Rewrite dated module hrefs in sequence HTML to canonical `/modules/[slug]/`. */
