@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AppCta from "../../components/AppCta.astro";
-import { modules } from "../../data/site";
+import { modules, type SiteDocument } from "../../data/site";
 import { WP_MODULE_PAGE_SLUGS, getBySlug } from "../../lib/contentMap";
 
 export const prerender = true;
@@ -60,7 +60,7 @@ const { item, isWp } = Astro.props as { item: any; isWp: boolean };
         {
           item.documents.length ? (
             <ul class="resource-list">
-              {item.documents.map((doc) => (
+              {item.documents.map((doc: SiteDocument) => (
                 <li><a href={doc.url} target="_blank" rel="noreferrer">{doc.label}</a></li>
               ))}
             </ul>
