@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import wpData from "../data/wp-content.json";
 import { modules } from "../data/site";
-import { getListedSequences } from "../lib/contentMap";
+import { WP_MODULE_PAGE_SLUGS, getListedSequences } from "../lib/contentMap";
 
 const byLocal = new Map(
   (wpData.content as { localUrl: string; slug: string }[]).map((i) => [i.localUrl, i.slug]),
@@ -20,7 +20,10 @@ function internalHrefs(html: string): string[] {
   return out;
 }
 
-const moduleSlugs = new Set(modules.map((m) => `/modules/${m.slug}/`));
+const moduleSlugs = new Set([
+  ...modules.map((m) => `/modules/${m.slug}/`),
+  ...WP_MODULE_PAGE_SLUGS.map((s) => `/modules/${s}/`),
+]);
 
 describe("sequence internal links", () => {
   it("resolves every internal href in listed sequences", () => {

@@ -72,11 +72,53 @@ export function getCanonicalLocalUrl(itemOrSlug: ContentItem | string): string |
     typeof itemOrSlug === "string" ? bySlug.get(itemOrSlug) : itemOrSlug;
   if (!item) return undefined;
   if (isListedSequence(item)) return `/sequences/${item.slug}/`;
+  if (getKind(item) === "module" || WP_MODULE_PAGE_SLUGS.includes(item.slug))
+    return `/modules/${item.slug}/`;
   return item.localUrl;
 }
 
+/** WP posts served as canonical `/modules/[slug]/` pages. */
+export const WP_MODULE_PAGE_SLUGS: string[] = [
+  "construire-des-figures",
+  "manipulation-concrete-de-carres",
+  "manipulation-de-carres-sur-agm",
+  "decouper-et-assembler-des-carres",
+  "comparer-les-aires-des-carres-dune-suite",
+  "comparer-des-figures",
+  "paver-des-figures-10-12ans",
+  "decouper-et-assembler-des-figures",
+  "assembler-des-figures",
+];
+
+/**
+ * Dated href (localUrl) -> canonical module slug.
+ */
+const LEGACY_MODULE_REDIRECTS: Record<string, string> = {
+  "/2022/12/15/construire-des-figures/": "construire-des-figures",
+  "/2022/12/15/manipulation-concrete-de-carres/": "manipulation-concrete-de-carres",
+  "/2022/12/15/manipulation-de-carres-sur-agm/": "manipulation-de-carres-sur-agm",
+  "/2022/12/15/decouper-et-assembler-des-carres/": "decouper-et-assembler-des-carres",
+  "/2022/12/15/comparer-les-aires-des-carres-dune-suite/":
+    "comparer-les-aires-des-carres-dune-suite",
+  "/2021/06/18/comparer-des-figures/": "comparer-des-figures",
+  "/2021/06/21/comparer-deux-figures/": "comparer-des-figures",
+  "/2021/07/27/paver-des-figures-10-12ans/": "paver-des-figures-10-12ans",
+  "/2021/06/24/decouper-et-assembler-des-figures/": "decouper-et-assembler-des-figures",
+  "/2021/06/21/assembler-des-figures/": "assembler-des-figures",
+};
+
+/** Rewrite dated module hrefs in sequence HTML to canonical `/modules/[slug]/`. */
+export function canonicalizeSequenceHtml(html: string): string {
+  return html.replace(/href="(\/202\d\/\d{2}\/\d{2}\/[^"]+\/)"/g, (m, href: string) => {
+    const target = LEGACY_MODULE_REDIRECTS[href];
+    return target ? `href="/modules/${target}/"` : m;
+  });
+}
+
 export function getCatchAllItems(): ContentItem[] {
-  return content.filter((item) => !isListedSequence(item));
+  return content.filter(
+    (item) => !isListedSequence(item) && !WP_MODULE_PAGE_SLUGS.includes(item.slug),
+  );
 }
 
 const FICHE_TO_MODULE: Record<string, string> = {
