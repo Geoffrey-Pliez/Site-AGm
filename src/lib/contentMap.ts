@@ -88,6 +88,9 @@ export const WP_MODULE_PAGE_SLUGS: string[] = [
   "paver-des-figures-10-12ans",
   "decouper-et-assembler-des-figures",
   "assembler-des-figures",
+  "prise-en-main-de-la-planche-geoplan",
+  "prise-en-main-dapprenti-geometre-mobile-des-5-ans",
+  "apprenti-geometre-mobile-et-la-planche-geoplan",
 ];
 
 /**
@@ -105,14 +108,36 @@ const LEGACY_MODULE_REDIRECTS: Record<string, string> = {
   "/2021/07/27/paver-des-figures-10-12ans/": "paver-des-figures-10-12ans",
   "/2021/06/24/decouper-et-assembler-des-figures/": "decouper-et-assembler-des-figures",
   "/2021/06/21/assembler-des-figures/": "assembler-des-figures",
+  "/2025/12/09/prise-en-main-de-la-planche-geoplan/": "prise-en-main-de-la-planche-geoplan",
+  "/2025/12/09/prise-en-main-dapprenti-geometre-mobile-des-5-ans/":
+    "prise-en-main-dapprenti-geometre-mobile-des-5-ans",
+  "/2025/12/09/apprenti-geometre-mobile-et-la-planche-geoplan/":
+    "apprenti-geometre-mobile-et-la-planche-geoplan",
 };
 
-/** Rewrite dated module hrefs in sequence HTML to canonical `/modules/[slug]/`. */
+/** Dated href -> canonical sequence slug (incl. legacy double-slash typo). */
+const LEGACY_SEQUENCE_REDIRECTS: Record<string, string> = {
+  "/2025/12/02/geoplan-physique-et-numerique-a-partir-de-5-ans/":
+    "geoplan-physique-et-numerique-a-partir-de-5-ans",
+  "/2025/12/09/geoplan-physique-et-numerique-a-partir-de-5-ans/":
+    "geoplan-physique-et-numerique-a-partir-de-5-ans",
+};
+
+/** Rewrite dated hrefs in HTML to canonical `/modules/[slug]/` or `/sequences/[slug]/`. */
 export function canonicalizeSequenceHtml(html: string): string {
-  return html.replace(/href="(\/202\d\/\d{2}\/\d{2}\/[^"]+\/)"/g, (m, href: string) => {
-    const target = LEGACY_MODULE_REDIRECTS[href];
-    return target ? `href="/modules/${target}/"` : m;
-  });
+  return html
+    .replace(/href="\/(\/202\d\/\d{2}\/\d{2}\/[^"]+\/)"/g, (_m, href: string) => {
+      const seq = LEGACY_SEQUENCE_REDIRECTS[href];
+      if (seq) return `href="/sequences/${seq}/"`;
+      const target = LEGACY_MODULE_REDIRECTS[href];
+      return target ? `href="/modules/${target}/"` : `href="${href}"`;
+    })
+    .replace(/href="(\/202\d\/\d{2}\/\d{2}\/[^"]+\/)"/g, (m, href: string) => {
+      const seq = LEGACY_SEQUENCE_REDIRECTS[href];
+      if (seq) return `href="/sequences/${seq}/"`;
+      const target = LEGACY_MODULE_REDIRECTS[href];
+      return target ? `href="/modules/${target}/"` : m;
+    });
 }
 
 export function getCatchAllItems(): ContentItem[] {

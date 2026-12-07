@@ -4,6 +4,7 @@ import {
   WP_MODULE_PAGE_SLUGS,
   canonicalizeSequenceHtml,
   getBySlug,
+  getCanonicalLocalUrl,
   getListedSequences,
 } from "../lib/contentMap";
 
@@ -31,17 +32,37 @@ describe("canonicalizeSequenceHtml", () => {
   it("maps every WP module page slug to an existing item", () => {
     expect(WP_MODULE_PAGE_SLUGS.map(getBySlug).every(Boolean)).toBe(true);
   });
-  it("leaves zero dated hrefs in suites and pavages sequences", () => {
+  it("leaves zero dated hrefs in listed sequences", () => {
     for (const seq of getListedSequences()) {
-      if (seq.slug === "geoplan-physique-et-numerique-a-partir-de-5-ans") continue;
       const html = canonicalizeSequenceHtml(seq.contentHtml || "");
       expect(html.match(/href="\/\d{4}\/\d{2}\/\d{2}\//g) ?? []).toEqual([]);
     }
   });
-  it("leaves geoplan dated hrefs untouched (hors-scope)", () => {
+  it("rewrites geoplan dated hrefs to /modules/ canonical", () => {
     const seq = getBySlug("geoplan-physique-et-numerique-a-partir-de-5-ans");
     const html = canonicalizeSequenceHtml(seq?.contentHtml || "");
-    expect(html.match(/href="\/\d{4}\/\d{2}\/\d{2}\//g) ?? []).toHaveLength(3);
+    expect(html.match(/href="\/\d{4}\/\d{2}\/\d{2}\//g) ?? []).toEqual([]);
+    for (const slug of [
+      "prise-en-main-de-la-planche-geoplan",
+      "prise-en-main-dapprenti-geometre-mobile-des-5-ans",
+      "apprenti-geometre-mobile-et-la-planche-geoplan",
+    ]) {
+      expect(html).toContain(`href="/modules/${slug}/"`);
+    }
+  });
+  it("fixes double-slash typo to /sequences/ canonical", () => {
+    expect(
+      canonicalizeSequenceHtml('<a href="//2025/12/02/geoplan-physique-et-numerique-a-partir-de-5-ans/">x</a>'),
+    ).toBe('<a href="/sequences/geoplan-physique-et-numerique-a-partir-de-5-ans/">x</a>');
+  });
+  it("routes prise-en-main module cards to /modules/ canonical", () => {
+    for (const slug of [
+      "prise-en-main-de-la-planche-geoplan",
+      "prise-en-main-dapprenti-geometre-mobile-des-5-ans",
+      "apprenti-geometre-mobile-et-la-planche-geoplan",
+    ]) {
+      expect(getCanonicalLocalUrl(slug)).toBe(`/modules/${slug}/`);
+    }
   });
   it("resolves every /modules/ href in listed sequences", () => {
     const unknown: string[] = [];

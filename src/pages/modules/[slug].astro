@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AppCta from "../../components/AppCta.astro";
 import { modules, type SiteDocument } from "../../data/site";
-import { WP_MODULE_PAGE_SLUGS, getBySlug } from "../../lib/contentMap";
+import { WP_MODULE_PAGE_SLUGS, canonicalizeSequenceHtml, getBySlug } from "../../lib/contentMap";
 
 export const prerender = true;
 
@@ -16,6 +16,7 @@ export function getStaticPaths() {
 }
 
 const { item, isWp } = Astro.props as { item: any; isWp: boolean };
+const wpHtml = isWp ? canonicalizeSequenceHtml(item?.contentHtml ?? "") : "";
 ---
 
 <BaseLayout title={`${item?.title} - AGmobile`}>
@@ -31,7 +32,7 @@ const { item, isWp } = Astro.props as { item: any; isWp: boolean };
         <img src={item.featuredImage.url} alt={item.featuredImage.alt || ""} />
       </figure>
     )}
-    <div class="wp-content" set:html={item.contentHtml} />
+    <div class="wp-content" set:html={wpHtml} />
     <footer class="wp-source">
       <a class="button secondary" href={item.sourceUrl} target="_blank" rel="noreferrer">Voir la page WordPress source</a>
       <a class="button primary" href="/modules/">Retour aux modules</a>
