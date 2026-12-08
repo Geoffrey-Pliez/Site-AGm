@@ -1,5 +1,5 @@
 ---
-import { getCanonicalLocalUrl } from "../lib/contentMap";
+import { getCanonicalLocalUrl, getKind, getKindLabel } from "../lib/contentMap";
 
 const { item } = Astro.props;
 
@@ -26,7 +26,7 @@ const image = item.featuredImage?.url;
     {image ? <img src={image} alt={item.featuredImage.alt || ""} loading="lazy" /> : <span>{item.type === "post" ? "Article" : "Page"}</span>}
   </a>
   <div class="module-body">
-    <p class="eyebrow">{item.type === "post" ? "Article WordPress" : "Page WordPress"}</p>
+    <p class="eyebrow">{getKindLabel(getKind(item))}</p>
     <h2><a href={href}>{item.title}</a></h2>
     {item.excerpt && <p>{item.excerpt}</p>}
     <div class="tags">
