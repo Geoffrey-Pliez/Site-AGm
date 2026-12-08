@@ -37,6 +37,8 @@ function normalized(value: string): string {
 }
 
 export function getKind(item?: ContentItem | null): ContentKind {
+  if (item && WP_MODULE_PAGE_SLUGS.includes(item.slug)) return "module";
+  if (item && PROMOTED_SEQUENCE_SLUGS.includes(item.slug)) return "sequence";
   const categories = item?.terms?.categories ?? [];
   if (categories.includes("Actions")) return "fiche";
   if (categories.includes("Modules")) return "module";

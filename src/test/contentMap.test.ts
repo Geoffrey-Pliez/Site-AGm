@@ -66,4 +66,23 @@ describe("contentMap", () => {
     expect(getKindLabel("autre")).toBe("Article");
     expect(getKindLabel(undefined)).toBe("Article");
   });
+
+  it("maps WP module page slugs to module kind", () => {
+    expect(getKind(getBySlug("prise-en-main-de-la-planche-geoplan"))).toBe("module");
+    expect(getKind(getBySlug("apprenti-geometre-mobile-et-la-planche-geoplan"))).toBe(
+      "module",
+    );
+    expect(getKindLabel(getKind(getBySlug("prise-en-main-de-la-planche-geoplan")))).toBe(
+      "Module",
+    );
+  });
+
+  it("maps promoted sequence slug to sequence kind", () => {
+    expect(getKind(getBySlug("geoplan-physique-et-numerique-a-partir-de-5-ans"))).toBe(
+      "sequence",
+    );
+    expect(
+      getKindLabel(getKind(getBySlug("geoplan-physique-et-numerique-a-partir-de-5-ans"))),
+    ).toBe("Séquence");
+  });
 });
