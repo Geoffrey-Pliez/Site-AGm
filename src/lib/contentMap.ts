@@ -59,6 +59,7 @@ export const PROMOTED_SEQUENCE_SLUGS: string[] = [
 /** Slugs removed from build (duplicate pages served by a canonical sequence). */
 export const REMOVED_SLUGS: string[] = [
   "figures-geometriques-a-partir-de-5-ans",
+  "activites-de-decouverte-gr",
 ];
 
 export function isListedSequence(item?: ContentItem | null): boolean {

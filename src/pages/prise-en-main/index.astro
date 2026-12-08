@@ -65,19 +65,13 @@ const starters = wpData.content.filter((item) => {
           <a href="https://www.youtube.com/channel/UCdft9xLz0UTTpFDKyDEnZAQ" target="_blank" rel="noreferrer">Chaîne YouTube</a>
         </p>
       </article>
-      <article class="content-card">
-        <img src="/wp-content/uploads/2021/07/image-activites-dinitiation.png" alt="Activités de découverte" loading="lazy" />
-        <h3>Explorer les modules découverte</h3>
-        <p>Premières activités guidées manipuler, construire, déplacer.</p>
-        <a class="button secondary" href="/activites-de-decouverte-gr/">Voir les activités</a>
-      </article>
     </div>
   </section>
 
   <section class="section">
     <div class="section-heading">
-      <p class="eyebrow">Modules d'initiation</p>
-      <h2>Commencer avec les ressources CREM</h2>
+      <p class="eyebrow">Modules et séquences</p>
+      <h2>Explorer les modules et séquences</h2>
     </div>
     <div class="card-grid">
       {starters.map((item) => <MigratedContentCard item={item} />)}
