@@ -2,8 +2,19 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import MigratedContentCard from "../../components/MigratedContentCard.astro";
 import wpData from "../../data/wp-content.json";
+import { getKind } from "../../lib/contentMap";
 
-const contents = wpData.content;
+const KIND_RANK = {
+  sequence: 0,
+  module: 1,
+  fiche: 2,
+  autre: 3,
+} as const;
+
+// Tri stable avant rendu: séquence > module > fiche > article/autre.
+const contents = [...wpData.content].sort(
+  (a, b) => KIND_RANK[getKind(a)] - KIND_RANK[getKind(b)],
+);
 const themes = [...new Set(contents.flatMap((item) => item.terms.themes ?? []))].sort((a, b) => a.localeCompare(b, "fr"));
 const actions = [...new Set(contents.flatMap((item) => item.terms.actions ?? []))].sort((a, b) => a.localeCompare(b, "fr"));
 const levels = [...new Set(contents.flatMap((item) => item.terms.niveau ?? []))].sort((a, b) => a.localeCompare(b, "fr"));
@@ -71,6 +82,7 @@ const categories = [...new Set(contents.flatMap((item) => item.terms.categories 
   </section>
 
   <script>
+    // L'ordre DOM initial est conservé; les filtres ne font que masquer des cartes.
     const cards = [...document.querySelectorAll<HTMLElement>("[data-migrated-card]")];
     const selects = [...document.querySelectorAll<HTMLSelectElement>("[data-filter]")];
     const search = document.querySelector<HTMLInputElement>("[data-filter-search]")!;
