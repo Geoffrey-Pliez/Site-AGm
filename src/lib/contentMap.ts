@@ -44,6 +44,13 @@ export function getKind(item?: ContentItem | null): ContentKind {
   return "autre";
 }
 
+export function getKindLabel(kind?: ContentKind | null): string {
+  if (kind === "module") return "Module";
+  if (kind === "sequence") return "Séquence";
+  if (kind === "fiche") return "Fiche";
+  return "Article";
+}
+
 export function getBySlug(slug: string): ContentItem | undefined {
   return bySlug.get(slug);
 }

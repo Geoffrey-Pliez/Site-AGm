@@ -6,6 +6,7 @@ import {
   getCatchAllItems,
   getFichesForModule,
   getKind,
+  getKindLabel,
   getModuleForFiche,
   validateLinks,
 } from "../lib/contentMap";
@@ -56,5 +57,13 @@ describe("contentMap", () => {
     expect(
       getCatchAllItems().some((i) => i.slug === "figures-geometriques-a-partir-de-5-ans"),
     ).toBe(false);
+  });
+
+  it("labels kinds for card eyebrows", () => {
+    expect(getKindLabel("module")).toBe("Module");
+    expect(getKindLabel("sequence")).toBe("Séquence");
+    expect(getKindLabel("fiche")).toBe("Fiche");
+    expect(getKindLabel("autre")).toBe("Article");
+    expect(getKindLabel(undefined)).toBe("Article");
   });
 });
