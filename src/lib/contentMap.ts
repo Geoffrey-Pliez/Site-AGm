@@ -102,6 +102,9 @@ export const WP_MODULE_PAGE_SLUGS: string[] = [
   "paver-des-figures-10-12ans",
   "decouper-et-assembler-des-figures",
   "assembler-des-figures",
+  "prise-en-main-de-la-planche-geoplan",
+  "prise-en-main-dapprenti-geometre-mobile-des-5-ans",
+  "apprenti-geometre-mobile-et-la-planche-geoplan",
 ];
 
 /**
@@ -120,6 +123,11 @@ const LEGACY_MODULE_REDIRECTS: Record<string, string> = {
   "/2021/07/27/paver-des-figures-10-12ans/": "paver-des-figures-10-12ans",
   "/2021/06/24/decouper-et-assembler-des-figures/": "decouper-et-assembler-des-figures",
   "/2021/06/21/assembler-des-figures/": "assembler-des-figures",
+  "/2025/12/09/prise-en-main-de-la-planche-geoplan/": "prise-en-main-de-la-planche-geoplan",
+  "/2025/12/09/prise-en-main-dapprenti-geometre-mobile-des-5-ans/":
+    "prise-en-main-dapprenti-geometre-mobile-des-5-ans",
+  "/2025/12/09/apprenti-geometre-mobile-et-la-planche-geoplan/":
+    "apprenti-geometre-mobile-et-la-planche-geoplan",
 };
 
 /** Rewrite dated module hrefs in sequence HTML to canonical `/modules/[slug]/`. */
