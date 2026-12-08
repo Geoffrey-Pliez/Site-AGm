@@ -23,6 +23,11 @@ describe("canonicalizeSequenceHtml", () => {
       canonicalizeSequenceHtml('<a href="/2021/06/21/comparer-deux-figures/">x</a>'),
     ).toBe('<a href="/modules/comparer-des-figures/">x</a>');
   });
+  it("rewrites decouvrir-interface-grandeurs dated href to /modules/ canonical", () => {
+    expect(
+      canonicalizeSequenceHtml('<a href="/2021/06/11/decouvrir-interface-grandeurs/">x</a>'),
+    ).toBe('<a href="/modules/decouvrir-interface-grandeurs/">x</a>');
+  });
   it("leaves uploads and unknown dated hrefs untouched", () => {
     const html =
       '<a href="/wp-content/uploads/2023/01/f.pdf">x</a><a href="/1999/01/01/inconnu/">y</a>';

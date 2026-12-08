@@ -3,12 +3,21 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import MigratedContentCard from "../../components/MigratedContentCard.astro";
 import wpData from "../../data/wp-content.json";
 
+const pinnedSlugs = ["comparer-des-figures", "construire-des-figures"];
+
+const EXCLUDED_SLUGS = ["figures-geometriques-a-partir-de-5-ans"];
+
 const starters = wpData.content.filter((item) => {
+  if (EXCLUDED_SLUGS.includes(item.slug)) return false;
+  if (pinnedSlugs.includes(item.slug)) return true;
   const terms = [
     ...(item.terms.themes ?? []),
     ...(item.terms.categories ?? []),
   ].join(" ").toLowerCase();
   return terms.includes("prise en main") || terms.includes("initiation") || terms.includes("découvrir");
+}).sort((a, b) => {
+  const rank = (slug: string) => (pinnedSlugs.includes(slug) ? pinnedSlugs.indexOf(slug) : pinnedSlugs.length);
+  return rank(a.slug) - rank(b.slug);
 });
 ---
 
@@ -36,11 +45,50 @@ const starters = wpData.content.filter((item) => {
 
   <section class="section">
     <div class="section-heading">
-      <p class="eyebrow">Modules d'initiation</p>
-      <h2>Commencer avec les ressources CREM</h2>
+      <p class="eyebrow">3 voies</p>
+      <h2>Trois façons de prendre en main</h2>
+    </div>
+    <div class="card-grid">
+      <article class="content-card">
+        <img src="/wp-content/uploads/2021/07/image-mode-demploi.png" alt="Mode d'emploi AGmobile" loading="lazy" />
+        <h3>Lire le mode d'emploi</h3>
+        <p>Le guide PDF pas à pas pour installer, ouvrir et manipuler les premiers objets.</p>
+        <a class="button secondary" href="/wp-content/uploads/2025/03/Mode_emploi2025.pdf" target="_blank" rel="noreferrer">Ouvrir le PDF</a>
+      </article>
+      <article class="content-card">
+        <img src="/wp-content/uploads/2021/05/videos-1.jpg" alt="Tutoriels vidéo AGmobile" loading="lazy" />
+        <h3>Regarder les tutoriels</h3>
+        <p>Courtes vidéos gestes de base, puis autonomie pas à pas.</p>
+        <p>
+          <a class="button secondary" href="/tutoriels-videos/">Voir les tutoriels</a>
+          {" "}
+          <a class="button secondary" href="https://www.youtube.com/channel/UCdft9xLz0UTTpFDKyDEnZAQ" target="_blank" rel="noreferrer">Chaîne YouTube</a>
+        </p>
+      </article>
+      <article class="content-card">
+        <img src="/wp-content/uploads/2021/07/image-activites-dinitiation.png" alt="Explorer les modules et séquences" loading="lazy" />
+        <h3>Explorer les ressources</h3>
+        <p>Modules de démarrage pour découvrir en manipulant directement dans le logiciel.</p>
+        <a class="button secondary" href="#explorer">Explorer</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="explorer">
+    <div class="section-heading">
+      <p class="eyebrow">Modules et séquences</p>
+      <h2>Explorer les modules et séquences de prise en main</h2>
     </div>
     <div class="card-grid">
       {starters.map((item) => <MigratedContentCard item={item} />)}
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .card-grid .content-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+  }
+</style>
