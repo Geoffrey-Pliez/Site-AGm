@@ -51,4 +51,10 @@ describe("contentMap", () => {
       getCatchAllItems().some((i) => i.slug === "decouvrir-interface-grandeurs"),
     ).toBe(false);
   });
+
+  it("excludes removed duplicate slug from catch-all", () => {
+    expect(
+      getCatchAllItems().some((i) => i.slug === "figures-geometriques-a-partir-de-5-ans"),
+    ).toBe(false);
+  });
 });

@@ -56,6 +56,11 @@ export const PROMOTED_SEQUENCE_SLUGS: string[] = [
   "geoplan-physique-et-numerique-a-partir-de-5-ans",
 ];
 
+/** Slugs removed from build (duplicate pages served by a canonical sequence). */
+export const REMOVED_SLUGS: string[] = [
+  "figures-geometriques-a-partir-de-5-ans",
+];
+
 export function isListedSequence(item?: ContentItem | null): boolean {
   if (!item) return false;
   if (ARCHIVED_SEQUENCE_SLUGS.includes(item.slug)) return false;
@@ -119,7 +124,10 @@ export function canonicalizeSequenceHtml(html: string): string {
 
 export function getCatchAllItems(): ContentItem[] {
   return content.filter(
-    (item) => !isListedSequence(item) && !WP_MODULE_PAGE_SLUGS.includes(item.slug),
+    (item) =>
+      !isListedSequence(item) &&
+      !WP_MODULE_PAGE_SLUGS.includes(item.slug) &&
+      !REMOVED_SLUGS.includes(item.slug),
   );
 }
 

@@ -5,7 +5,10 @@ import wpData from "../../data/wp-content.json";
 
 const pinnedSlugs = ["comparer-des-figures", "construire-des-figures"];
 
+const EXCLUDED_SLUGS = ["figures-geometriques-a-partir-de-5-ans"];
+
 const starters = wpData.content.filter((item) => {
+  if (EXCLUDED_SLUGS.includes(item.slug)) return false;
   if (pinnedSlugs.includes(item.slug)) return true;
   const terms = [
     ...(item.terms.themes ?? []),
