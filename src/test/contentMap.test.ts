@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import wpData from "../data/wp-content.json";
 import {
   getBySlug,
+  getCanonicalLocalUrl,
+  getCatchAllItems,
   getFichesForModule,
   getKind,
   getModuleForFiche,
@@ -39,5 +41,14 @@ describe("contentMap", () => {
 
   it("returns null for an unknown fiche", () => {
     expect(getModuleForFiche("fiche-inconnue")).toBeNull();
+  });
+
+  it("serves decouvrir-interface-grandeurs on canonical /modules/ route", () => {
+    expect(getCanonicalLocalUrl("decouvrir-interface-grandeurs")).toBe(
+      "/modules/decouvrir-interface-grandeurs/",
+    );
+    expect(
+      getCatchAllItems().some((i) => i.slug === "decouvrir-interface-grandeurs"),
+    ).toBe(false);
   });
 });

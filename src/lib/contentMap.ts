@@ -85,6 +85,7 @@ export const WP_MODULE_PAGE_SLUGS: string[] = [
   "decouper-et-assembler-des-carres",
   "comparer-les-aires-des-carres-dune-suite",
   "comparer-des-figures",
+  "decouvrir-interface-grandeurs",
   "paver-des-figures-10-12ans",
   "decouper-et-assembler-des-figures",
   "assembler-des-figures",
@@ -101,6 +102,7 @@ const LEGACY_MODULE_REDIRECTS: Record<string, string> = {
   "/2022/12/15/comparer-les-aires-des-carres-dune-suite/":
     "comparer-les-aires-des-carres-dune-suite",
   "/2021/06/18/comparer-des-figures/": "comparer-des-figures",
+  "/2021/06/11/decouvrir-interface-grandeurs/": "decouvrir-interface-grandeurs",
   "/2021/06/21/comparer-deux-figures/": "comparer-des-figures",
   "/2021/07/27/paver-des-figures-10-12ans/": "paver-des-figures-10-12ans",
   "/2021/06/24/decouper-et-assembler-des-figures/": "decouper-et-assembler-des-figures",

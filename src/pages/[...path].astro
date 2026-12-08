@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import AppCta from "../components/AppCta.astro";
 import wpData from "../data/wp-content.json";
-import { getCatchAllItems, getFichesForModule, getKind } from "../lib/contentMap";
+import { canonicalizeSequenceHtml, getCatchAllItems, getFichesForModule, getKind } from "../lib/contentMap";
 
 export const prerender = true;
 
@@ -15,6 +15,7 @@ export function getStaticPaths() {
 
 const { item } = Astro.props;
 const kind = getKind(item);
+const contentHtml = canonicalizeSequenceHtml(item.contentHtml);
 const relatedFiches = kind === "module" ? getFichesForModule(item.slug) : [];
 const relatedItems = relatedFiches
   .map((slug) => wpData.content.find((entry) => entry.slug === slug))
@@ -47,7 +48,7 @@ const allTerms = [
       </figure>
     )}
 
-    <div class="wp-content" set:html={item.contentHtml} />
+    <div class="wp-content" set:html={contentHtml} />
 
     <AppCta slug={item.slug} />
 
