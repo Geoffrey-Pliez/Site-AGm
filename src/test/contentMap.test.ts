@@ -12,8 +12,18 @@ import {
 } from "../lib/contentMap";
 
 describe("contentMap", () => {
-  it("keeps the 59 canonical slugs", () => {
-    expect(wpData.content).toHaveLength(59);
+  it("keeps the 58 canonical slugs", () => {
+    expect(wpData.content).toHaveLength(58);
+  });
+
+  it("keeps counts metadata aligned with the content list", () => {
+    expect(wpData.counts.content).toBe(wpData.content.length);
+    expect(wpData.counts.posts).toBe(
+      wpData.content.filter((item) => item.type === "post").length,
+    );
+    expect(wpData.counts.pages).toBe(
+      wpData.content.filter((item) => item.type === "page").length,
+    );
   });
 
   it("derives kinds from categories", () => {
@@ -57,6 +67,31 @@ describe("contentMap", () => {
     expect(
       getCatchAllItems().some((i) => i.slug === "figures-geometriques-a-partir-de-5-ans"),
     ).toBe(false);
+  });
+
+  it("removes the obsolete page from data, catch-all routes and links", () => {
+    expect(getBySlug("titre-du-module")).toBeUndefined();
+    expect(
+      getCatchAllItems().some(
+        (i) =>
+          i.slug === "titre-du-module" ||
+          i.routePath === "2022/03/14/titre-du-module" ||
+          i.localUrl === "/2022/03/14/titre-du-module/",
+      ),
+    ).toBe(false);
+    expect(
+      wpData.content.some((item) =>
+        item.contentHtml.includes("/2022/03/14/titre-du-module/"),
+      ),
+    ).toBe(false);
+  });
+
+  it("keeps the module preview image without its obsolete link", () => {
+    const html = getBySlug("modules")?.contentHtml ?? "";
+    expect(html).toContain(
+      'src="/wp-content/uploads/2022/12/modele-page-module-1024x745.png"',
+    );
+    expect(html).not.toContain('<a href="/2022/03/14/titre-du-module/">');
   });
 
   it("labels kinds for card eyebrows", () => {
