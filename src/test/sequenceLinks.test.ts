@@ -6,7 +6,7 @@ import { WP_MODULE_PAGE_SLUGS, getListedSequences } from "../lib/contentMap";
 const byLocal = new Map(
   (wpData.content as { localUrl: string; slug: string }[]).map((i) => [i.localUrl, i.slug]),
 );
-const SITE_ROUTES = ["/modules/", "/sequences/", "/contenus/", "/actions/", "/wordpress/"];
+const SITE_ROUTES = ["/modules/", "/sequences/", "/contenus/", "/wordpress/"];
 
 function internalHrefs(html: string): string[] {
   const out: string[] = [];
