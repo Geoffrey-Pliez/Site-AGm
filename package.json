@@ -15,9 +15,9 @@
   },
   "dependencies": {
     "@apphosting/astro-adapter": "^0.0.2",
-    "@astrojs/node": "^11.2.0",
-    "astro": "^7.5.0",
-    "firebase": "^13.5.0",
+    "@astrojs/node": "^11.2.1",
+    "astro": "^7.5.2",
+    "firebase": "^13.5.1",
     "lit": "^3.3.3"
   },
   "devDependencies": {
