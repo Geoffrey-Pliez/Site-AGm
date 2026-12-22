@@ -12,8 +12,8 @@ import {
 } from "../lib/contentMap";
 
 describe("contentMap", () => {
-  it("keeps the 58 canonical slugs", () => {
-    expect(wpData.content).toHaveLength(58);
+  it("keeps the 57 canonical slugs", () => {
+    expect(wpData.content).toHaveLength(57);
   });
 
   it("keeps counts metadata aligned with the content list", () => {
@@ -82,6 +82,18 @@ describe("contentMap", () => {
     expect(
       wpData.content.some((item) =>
         item.contentHtml.includes("/2022/03/14/titre-du-module/"),
+      ),
+    ).toBe(false);
+  });
+
+  it("removes the obsolete actions page from data and catch-all routes", () => {
+    expect(getBySlug("actions")).toBeUndefined();
+    expect(
+      getCatchAllItems().some(
+        (i) =>
+          i.slug === "actions" ||
+          i.routePath === "actions" ||
+          i.localUrl === "/actions/",
       ),
     ).toBe(false);
   });
